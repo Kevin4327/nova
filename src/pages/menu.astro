@@ -1,0 +1,175 @@
+---
+import { Picture } from "astro:assets";
+import Base from "@/layouts/Base.astro";
+import { photos, imgFormats } from "@/data/photos";
+import { site, whatsappUrl } from "@/data/site";
+import { visibleMenu, formatPrice, isLive, showDrafts, hasDrafts, priceNote, marketNote, DIETARY_LABEL } from "@/data/menu";
+
+const categories = visibleMenu();
+const notes = [marketNote, priceNote].filter(Boolean) as string[];
+const askUrl = whatsappUrl("Hello Nova Seafood Restaurant, I would like to ask about today's menu.");
+---
+
+<Base
+  page="menu"
+  title="Menu & Prices | Nova Seafood Restaurant Bentota"
+  description="The menu at Nova Seafood Restaurant, Bentota: fresh fish, prawns, lobster, seafood platters and Sri Lankan curries, with prices in LKR."
+>
+  <!-- Menu hero -->
+  <section class="relative isolate overflow-hidden bg-ink pb-16 pt-36 text-foam sm:pb-24 sm:pt-44" aria-labelledby="menu-title" data-hero>
+    <div class="absolute inset-0 -z-20" aria-hidden="true">
+      <div class="h-full w-full" data-hero-media>
+        <Picture src={photos.platter.src} alt="" widths={[640, 1280, 1920]} sizes="100vw" formats={imgFormats} loading="eager" fetchpriority="high" class="h-full w-full object-cover opacity-45" />
+      </div>
+    </div>
+    <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/60 to-ink/40" aria-hidden="true"></div>
+
+    <div class="container-x" data-hero-content>
+      <a href="/" class="link-u mb-10 inline-block text-sm font-semibold text-foam/80" data-reveal="fade">← Back to homepage</a>
+      <h1 id="menu-title" class="display text-[clamp(4rem,13vw,11rem)]" data-reveal="lines">
+        <span class="split-line"><span class="line-inner">The <em class="text-ember">Menu</em></span></span>
+      </h1>
+      <p class="mt-6 max-w-xl text-lg text-foam/80 sm:text-xl" data-reveal="fade">
+        Seafood and Sri Lankan dishes at Nova, Bentota. Not sure what to choose? Our team will happily talk you through today’s catch.
+      </p>
+      {
+        notes.length > 0 && (
+          <div class="mt-8 max-w-xl space-y-1 rounded-2xl border border-foam/15 bg-ink/40 px-5 py-4 text-sm text-foam/85 backdrop-blur" data-reveal="fade">
+            {notes.map((n) => <p>{n}</p>)}
+          </div>
+        )
+      }
+    </div>
+  </section>
+
+  {
+    categories.length > 1 && (
+      <nav class="sticky top-[4.75rem] z-30 sm:top-[5.5rem]" aria-label="Menu categories" data-no-print>
+        <div class="container-x">
+          <ul class="cat-bar flex gap-2 overflow-x-auto rounded-full bg-shell/85 p-1.5 shadow-[0_8px_30px_-12px_rgb(11_29_38/0.35)] ring-1 ring-ink/10 backdrop-blur-md" data-cat-bar>
+            {categories.map((c) => (
+              <li>
+                <a href={`#${c.id}`} data-cat={c.id} class="block whitespace-nowrap rounded-full px-4 py-2 text-sm font-medium text-ink/70 transition-colors hover:text-ink">
+                  {c.title}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </nav>
+    )
+  }
+
+  <div class="container-x py-16 sm:py-24">
+    {
+      showDrafts && hasDrafts && (
+        <div role="note" class="mb-14 rounded-2xl border border-dashed border-ember-deep/60 bg-ember/10 p-5 text-[0.95rem] text-ink" data-no-print>
+          <strong>Preview build.</strong> Items marked “Draft” are unconfirmed placeholders from research and are hidden in the
+          production build. Replace them in <code class="rounded bg-ink/10 px-1">src/data/menu.ts</code> with the restaurant’s real menu and prices.
+        </div>
+      )
+    }
+
+    {
+      categories.length === 0 ? (
+        <div class="mx-auto max-w-2xl rounded-[2rem] bg-sand px-6 py-16 text-center sm:px-12">
+          <p class="eyebrow mb-5 justify-center text-ember-deep">Coming soon</p>
+          <h2 class="display text-5xl text-ink sm:text-6xl">Our menu is being updated</h2>
+          <p class="mx-auto mt-5 max-w-md text-ink/75">
+            We’re putting our full menu and prices online. In the meantime, message us on WhatsApp or give us a call and we’ll tell you what’s fresh today.
+          </p>
+          <div class="mt-8 flex flex-wrap justify-center gap-3">
+            <a href={askUrl} target="_blank" rel="noopener" class="btn btn-ink">Ask on WhatsApp</a>
+            <a href={`tel:${site.phoneE164}`} class="btn btn-line-dark">Call {site.phoneDisplay}</a>
+          </div>
+        </div>
+      ) : (
+        <div class="space-y-20 sm:space-y-28">
+          {categories.map((c, ci) => (
+            <section id={c.id} class="menu-cat grid scroll-mt-40 gap-8 lg:grid-cols-[22rem_1fr] lg:gap-16" aria-labelledby={`${c.id}-title`}>
+              <header class="lg:sticky lg:top-44 lg:self-start">
+                <span class="text-sm font-semibold tabular-nums text-ember-deep">{String(ci + 1).padStart(2, "0")}</span>
+                <h2 id={`${c.id}-title`} class="display mt-2 text-[clamp(2.4rem,4.5vw,3.75rem)] text-ink" data-reveal="lines">
+                  <span class="split-line"><span class="line-inner">{c.title}</span></span>
+                </h2>
+                {c.intro && <p class="mt-3 text-ink/65">{c.intro}</p>}
+              </header>
+
+              <ul class="divide-y divide-ink/10 border-y border-ink/10">
+                {c.items.map((item) => {
+                  const draft = !isLive(item);
+                  const price = formatPrice(item);
+                  return (
+                    <li class="group py-6" data-reveal="fade">
+                      <div class="flex items-baseline gap-4">
+                        <h3 class="text-xl font-semibold text-ink sm:text-[1.35rem]">{item.name}</h3>
+                        <span class="mb-1.5 hidden flex-1 border-b border-dotted border-ink/25 sm:block" aria-hidden="true" />
+                        <p class:list={["ml-auto shrink-0 text-right font-semibold tabular-nums", draft ? "text-sm text-ember-deep" : "text-lg text-ink"]}>
+                          {price ?? "Price TBC"}
+                          {item.unit && <span class="ml-1 text-sm font-normal text-ink/60">{item.unit}</span>}
+                        </p>
+                      </div>
+                      {item.description && <p class="mt-1.5 max-w-2xl text-ink/65">{item.description}</p>}
+                      {(draft || item.dietary?.length) && (
+                        <ul class="mt-3 flex flex-wrap gap-2">
+                          {draft && <li class="rounded-full bg-ember/15 px-2.5 py-0.5 text-xs font-semibold text-ember-deep">Draft · unconfirmed</li>}
+                          {item.dietary?.map((d) => (
+                            <li class="rounded-full bg-sand px-2.5 py-0.5 text-xs font-semibold text-ink/75">{DIETARY_LABEL[d]}</li>
+                          ))}
+                        </ul>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          ))}
+        </div>
+      )
+    }
+  </div>
+
+  <!-- CTA -->
+  <section class="bg-ember py-20 text-ink sm:py-24" aria-labelledby="menu-cta-title">
+    <div class="container-x flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+      <h2 id="menu-cta-title" class="display max-w-[15ch] text-[clamp(2.4rem,5.5vw,4.75rem)]" data-reveal="lines">
+        <span class="split-line"><span class="line-inner">Want to know what</span></span>
+        <span class="split-line"><span class="line-inner italic">came in today?</span></span>
+      </h2>
+      <div class="flex flex-wrap gap-3" data-reveal="fade">
+        <a href={askUrl} target="_blank" rel="noopener" class="btn btn-ink">Ask on WhatsApp <span class="arrow" aria-hidden="true">→</span></a>
+        <a href="/#contact" class="btn btn-line-dark">Find us</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cat-bar { scrollbar-width: none; }
+  .cat-bar::-webkit-scrollbar { display: none; }
+  :global([data-cat].is-active) { background: var(--color-ink); color: var(--color-foam); }
+</style>
+
+<script>
+  // Highlight the category in view and keep it visible in the pill bar.
+  const links = document.querySelectorAll<HTMLAnchorElement>("[data-cat]");
+  const bar = document.querySelector<HTMLElement>("[data-cat-bar]");
+  if (links.length && bar) {
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          links.forEach((a) => {
+            const on = a.dataset.cat === e.target.id;
+            a.classList.toggle("is-active", on);
+            if (on) {
+              a.setAttribute("aria-current", "true");
+              bar.scrollTo({ left: a.offsetLeft - 24, behavior: "smooth" });
+            } else a.removeAttribute("aria-current");
+          });
+        }),
+      { rootMargin: "-40% 0px -55% 0px" },
+    );
+    document.querySelectorAll(".menu-cat").forEach((s) => io.observe(s));
+  }
+</script>
