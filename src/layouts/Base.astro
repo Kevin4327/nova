@@ -1,0 +1,71 @@
+---
+import "@/styles/global.css";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import WhatsAppFab from "@/components/WhatsAppFab.astro";
+import { site } from "@/data/site";
+
+interface Props {
+  title: string;
+  description: string;
+  /** "home" enables homepage section links (#gallery etc.) */
+  page: "home" | "menu" | "other";
+  /** Absolute or root-relative image for social cards */
+  ogImage?: string;
+  jsonLd?: Record<string, unknown>;
+}
+
+const { title, description, page, ogImage, jsonLd } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const ogUrl = ogImage ? new URL(ogImage, Astro.site).href : undefined;
+---
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#0b1d26" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {ogUrl && <meta property="og:image" content={ogUrl} />}
+    <meta name="twitter:card" content="summary_large_image" />
+
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+
+    <!-- Enable motion styles only when JS runs and the user allows motion -->
+    <script is:inline>
+      document.documentElement.classList.remove("no-js");
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("js-motion");
+      }
+    </script>
+  </head>
+  <body class:list={[page === "menu" && "page-menu"]}>
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-ember focus:px-5 focus:py-3 focus:font-semibold focus:text-ink"
+      >Skip to content</a
+    >
+    <Header page={page} />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer page={page} />
+    <WhatsAppFab />
+
+    <script>
+      import "@/scripts/nav";
+      import "@/scripts/motion";
+    </script>
+  </body>
+</html>

@@ -1,0 +1,142 @@
+---
+import { whatsappUrl } from "@/data/site";
+
+interface Props { page: "home" | "menu" | "other" }
+const { page } = Astro.props;
+const home = page === "home";
+const h = (id: string) => (home ? `#${id}` : `/#${id}`);
+
+const links = [
+  { label: "Home", href: home ? "#home" : "/", spy: "home" },
+  { label: "Menu", href: "/menu/", current: page === "menu" },
+  { label: "Gallery", href: h("gallery"), spy: "gallery" },
+  { label: "About", href: h("about"), spy: "about" },
+  { label: "Contact", href: h("contact"), spy: "contact" },
+];
+---
+
+<header
+  class="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4"
+  data-header
+  data-solid={page !== "home" ? "" : undefined}
+  data-no-print
+>
+  <div
+    class="header-bar mx-auto flex h-14 max-w-[88rem] items-center justify-between rounded-full pl-5 pr-2 text-foam transition-[background-color,box-shadow,backdrop-filter] duration-500 sm:h-16 sm:pl-7"
+  >
+    <a href={home ? "#home" : "/"} class="group flex items-baseline gap-2.5" aria-label="Nova Seafood Restaurant — home">
+      <span class="display text-[1.9rem] italic leading-none sm:text-[2.1rem]">Nova</span>
+      <span class="hidden text-[0.62rem] font-semibold uppercase tracking-[0.24em] text-foam/70 sm:inline">Seafood · Bentota</span>
+    </a>
+
+    <nav aria-label="Main" class="hidden lg:block">
+      <ul class="flex items-center gap-1">
+        {
+          links.map((l) => (
+            <li>
+              <a
+                href={l.href}
+                data-spy={home ? l.spy : undefined}
+                aria-current={l.current ? "page" : undefined}
+                class="nav-link relative rounded-full px-4 py-2 text-[0.92rem] font-medium text-foam/80 transition-colors hover:text-foam"
+              >
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href={whatsappUrl()} target="_blank" rel="noopener" class="btn btn-ember hidden !min-h-11 !px-5 text-sm sm:inline-flex">
+        WhatsApp us
+      </a>
+      <button
+        type="button"
+        class="grid size-11 place-items-center rounded-full text-foam lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+        data-nav-toggle
+      >
+        <span class="sr-only">Open menu</span>
+        <span class="burger" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile navigation overlay -->
+  <div
+    id="mobile-nav"
+    class="mobile-nav fixed inset-0 -z-10 flex flex-col bg-ink px-6 pb-10 pt-28 text-foam lg:hidden"
+    data-mobile-nav
+    hidden
+  >
+    <nav aria-label="Mobile">
+      <ul class="space-y-1">
+        {
+          links.map((l, i) => (
+            <li class="mnav-item overflow-hidden" style={`--i:${i}`}>
+              <a
+                href={l.href}
+                aria-current={l.current ? "page" : undefined}
+                class="display flex items-baseline justify-between border-b border-foam/10 py-3 text-[2.75rem] aria-[current=page]:text-ember"
+              >
+                {l.label}
+                <span class="font-sans text-xs tracking-widest text-foam/40">0{i + 1}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="mt-auto space-y-3 text-sm text-foam/70">
+      <p>Beach Road, Bentota · Opposite Taj Bentota Resort &amp; Spa</p>
+      <a href={whatsappUrl()} target="_blank" rel="noopener" class="btn btn-ember w-full">Chat on WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .header-bar { background-color: transparent; }
+  [data-header][data-scrolled] .header-bar,
+  [data-header][data-solid] .header-bar {
+    background-color: color-mix(in oklab, var(--color-ink) 82%, transparent);
+    backdrop-filter: blur(14px) saturate(1.4);
+    -webkit-backdrop-filter: blur(14px) saturate(1.4);
+    box-shadow: 0 10px 40px -12px rgb(0 0 0 / 0.45), inset 0 0 0 1px rgb(245 240 230 / 0.08);
+  }
+  [data-header][data-open] .header-bar { background-color: transparent; box-shadow: none; backdrop-filter: none; }
+
+  .nav-link::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: 0.35rem;
+    width: 4px;
+    height: 4px;
+    border-radius: 999px;
+    background: var(--color-ember);
+    transform: translateX(-50%) scale(0);
+    transition: transform 0.35s var(--ease-out-quint);
+  }
+  .nav-link.is-active,
+  .nav-link[aria-current="page"] { color: var(--color-foam); }
+  .nav-link.is-active::after,
+  .nav-link[aria-current="page"]::after { transform: translateX(-50%) scale(1); }
+
+  .burger { position: relative; display: block; width: 22px; height: 10px; }
+  .burger span {
+    position: absolute; left: 0; right: 0; height: 1.5px; background: currentColor;
+    transition: transform 0.4s var(--ease-out-quint), top 0.4s var(--ease-out-quint);
+  }
+  .burger span:first-child { top: 0; }
+  .burger span:last-child { top: 100%; }
+  [aria-expanded="true"] .burger span:first-child { top: 50%; transform: rotate(45deg); }
+  [aria-expanded="true"] .burger span:last-child { top: 50%; transform: rotate(-45deg); }
+
+  .mobile-nav { opacity: 0; transition: opacity 0.4s var(--ease-out-quint); }
+  .mobile-nav.is-open { opacity: 1; }
+  .mnav-item a { transform: translateY(100%); transition: transform 0.6s var(--ease-out-expo); transition-delay: calc(var(--i) * 55ms + 80ms); }
+  .mobile-nav.is-open .mnav-item a { transform: none; }
+</style>

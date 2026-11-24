@@ -1,0 +1,55 @@
+---
+import { site, whatsappUrl } from "@/data/site";
+
+interface Props { page: "home" | "menu" | "other" }
+const home = Astro.props.page === "home";
+const h = (id: string) => (home ? `#${id}` : `/#${id}`);
+const year = new Date().getFullYear();
+---
+
+<footer class="relative overflow-hidden bg-ink pb-28 pt-20 text-foam/80 sm:pb-12" data-no-print>
+  <div class="container-x grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
+    <div class="max-w-sm">
+      <p class="display text-4xl italic text-foam">Nova</p>
+      <p class="mt-4 leading-relaxed">
+        Fresh seafood and Sri Lankan cooking on {site.address.street}, {site.address.locality}.{" "}
+        {site.landmark}.
+      </p>
+    </div>
+
+    <nav aria-label="Footer">
+      <p class="eyebrow mb-5 text-ember">Explore</p>
+      <ul class="space-y-2.5">
+        <li><a class="hover:text-foam" href={home ? "#home" : "/"}>Home</a></li>
+        <li><a class="hover:text-foam" href="/menu/">Menu &amp; prices</a></li>
+        <li><a class="hover:text-foam" href={h("gallery")}>Gallery</a></li>
+        <li><a class="hover:text-foam" href={h("about")}>About</a></li>
+        <li><a class="hover:text-foam" href={h("contact")}>Contact</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <p class="eyebrow mb-5 text-ember">Get in touch</p>
+      <ul class="space-y-2.5">
+        <li><a class="hover:text-foam" href={`tel:${site.phoneE164}`}>{site.phoneDisplay}</a></li>
+        <li><a class="hover:text-foam" href={whatsappUrl()} target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a class="break-all hover:text-foam" href={`mailto:${site.email}`}>{site.email}</a></li>
+        {site.social.map((s) => <li><a class="hover:text-foam" href={s.url} target="_blank" rel="noopener">{s.label}</a></li>)}
+      </ul>
+    </div>
+  </div>
+
+  <!-- Bleed typography -->
+  <p
+    class="display pointer-events-none mt-16 select-none whitespace-nowrap text-center italic leading-[0.8] text-foam/[0.06]"
+    style="font-size: clamp(7rem, 30vw, 26rem);"
+    aria-hidden="true"
+  >
+    Nova
+  </p>
+
+  <div class="container-x mt-6 flex flex-col gap-2 border-t border-foam/10 pt-6 text-sm text-foam/50 sm:flex-row sm:justify-between">
+    <p>© {year} {site.name}</p>
+    <p>{site.address.street}, {site.address.locality} {site.address.postalCode}, {site.address.country}</p>
+  </div>
+</footer>
