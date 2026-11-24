@@ -1,0 +1,39 @@
+---
+import { Picture } from "astro:assets";
+import { photos, imgFormats } from "@/data/photos";
+---
+
+<section class="relative overflow-hidden bg-shell py-28 sm:py-40" aria-labelledby="intro-title">
+  <!-- DEPTH 1 — soft atmosphere -->
+  <div class="pointer-events-none absolute -right-40 top-10 size-[36rem] rounded-full bg-sand/70 blur-[100px]" aria-hidden="true"></div>
+
+  <div class="container-x relative">
+    <h2 id="intro-title" class="eyebrow mb-10 text-ember-deep" data-reveal="fade">Welcome to Nova</h2>
+
+    <p class="light-words display max-w-[22ch] text-[clamp(2.2rem,5.4vw,5.2rem)] leading-[1.02] text-ink">
+      A small, friendly seafood restaurant on Beach Road. Come in from the beach, see what’s fresh, and let our team help you choose —
+      <em class="text-ember-deep">grilled simply, or cooked the Sri Lankan way</em> with spice and coconut.
+    </p>
+
+    <!-- DEPTH 2/3 — parallax photo pair -->
+    <div class="mt-20 grid grid-cols-12 gap-4 sm:mt-28 sm:gap-6">
+      <figure class="col-span-7 sm:col-span-5 sm:col-start-2" data-reveal="clip">
+        <div class="aspect-[4/5] overflow-hidden rounded-[1.75rem]">
+          <div class="h-[124%] w-full -translate-y-[10%]" data-parallax="0.12">
+            <Picture src={photos.catch.src} alt={photos.catch.alt} widths={[480, 800, 1100]} sizes="(min-width: 640px) 40vw, 58vw" formats={imgFormats} class="h-full w-full object-cover" />
+          </div>
+        </div>
+        <figcaption class="mt-3 text-sm text-ink/60">Today’s catch — just ask what came in</figcaption>
+      </figure>
+
+      <figure class="col-span-5 mt-24 sm:col-span-4 sm:col-start-8 sm:mt-40" data-reveal="clip" data-delay="0.15">
+        <div class="aspect-[3/4] overflow-hidden rounded-[1.75rem]">
+          <div class="h-[124%] w-full -translate-y-[10%]" data-parallax="0.18">
+            <Picture src={photos.beach.src} alt={photos.beach.alt} widths={[400, 700, 1000]} sizes="(min-width: 640px) 33vw, 42vw" formats={imgFormats} class="h-full w-full object-cover" />
+          </div>
+        </div>
+        <figcaption class="mt-3 text-sm text-ink/60">Moments from Bentota beach</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>

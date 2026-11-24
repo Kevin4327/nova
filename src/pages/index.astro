@@ -1,0 +1,51 @@
+---
+import Base from "@/layouts/Base.astro";
+import Hero from "@/sections/Hero.astro";
+import Intro from "@/sections/Intro.astro";
+import Signature from "@/sections/Signature.astro";
+import Gallery from "@/sections/Gallery.astro";
+import About from "@/sections/About.astro";
+import Reviews from "@/sections/Reviews.astro";
+import Contact from "@/sections/Contact.astro";
+import { site } from "@/data/site";
+
+const url = new URL("/", Astro.site).href;
+
+// Confirmed details only. Never add aggregateRating / review markup.
+const jsonLd: Record<string, unknown> = {
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  name: site.name,
+  url,
+  telephone: site.phoneE164,
+  servesCuisine: ["Seafood", "Sri Lankan"],
+  hasMenu: new URL("/menu/", Astro.site).href,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: site.address.street,
+    addressLocality: site.address.locality,
+    postalCode: site.address.postalCode,
+    addressCountry: site.address.countryCode,
+  },
+  ...(site.geo && { geo: { "@type": "GeoCoordinates", latitude: site.geo.lat, longitude: site.geo.lng } }),
+  ...(site.social.length && { sameAs: site.social.map((s) => s.url) }),
+  ...(site.hours.length && {
+    openingHours: site.hours.filter((h) => !h.closed).map((h) => `${h.days} ${h.open}-${h.close}`),
+  }),
+};
+---
+
+<Base
+  page="home"
+  title="Nova Seafood Restaurant Bentota | Fresh Seafood & Sri Lankan Flavours"
+  description="A friendly seafood restaurant on Beach Road, Bentota, opposite Taj Bentota Resort & Spa. Fresh fish, prawns and Sri Lankan curries, moments from the beach."
+  jsonLd={jsonLd}
+>
+  <Hero />
+  <Intro />
+  <Signature />
+  <Gallery />
+  <About />
+  <Reviews />
+  <Contact />
+</Base>

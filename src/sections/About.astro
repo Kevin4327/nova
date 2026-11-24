@@ -1,0 +1,62 @@
+---
+import { Picture } from "astro:assets";
+import { photos, imgFormats } from "@/data/photos";
+import { site } from "@/data/site";
+
+// TODO: replace the copy below with the owner-approved story
+// (how Nova started, who runs it, approach to seafood). Never invent names, dates or history.
+---
+
+<section id="about" class="relative overflow-hidden bg-sand py-28 text-ink sm:py-40" aria-labelledby="about-title">
+  <div class="pointer-events-none absolute -left-40 bottom-0 size-[34rem] rounded-full bg-ember/15 blur-[110px]" aria-hidden="true"></div>
+
+  <div class="container-x relative grid gap-14 lg:grid-cols-[1fr_1fr] lg:gap-24">
+    <div class="lg:sticky lg:top-32 lg:self-start">
+      <p class="eyebrow mb-6 text-ember-deep" data-reveal="fade">About</p>
+      <h2 id="about-title" class="display text-[clamp(2.8rem,6vw,5.6rem)]" data-reveal="lines">
+        <span class="split-line"><span class="line-inner">A neighbourhood</span></span>
+        <span class="split-line"><span class="line-inner">seafood place</span></span>
+        <span class="split-line"><span class="line-inner italic text-ember-deep">in Bentota</span></span>
+      </h2>
+    </div>
+
+    <div class="space-y-7 text-lg leading-relaxed text-ink/80 sm:text-xl">
+      <p data-reveal="fade">
+        Nova sits on Beach Road, opposite {site.landmarkName} — an easy stop before or after time on the beach.
+        We cook seafood alongside Sri Lankan dishes, and keep things relaxed and unhurried.
+      </p>
+      <p data-reveal="fade">
+        Not sure what to order? Just ask. Our team is happy to walk you through the seafood, explain how each dish is
+        prepared, and suggest what goes well with it.
+      </p>
+
+      <dl class="grid grid-cols-2 gap-px overflow-hidden rounded-[1.5rem] bg-ink/10 pt-0 sm:grid-cols-3" data-reveal="fade">
+        {
+          [
+            ["Food", "Seafood & Sri Lankan"],
+            ["Where", "Beach Road, Bentota"],
+            ["Feel", "Casual & friendly"],
+          ].map(([k, v]) => (
+            <div class="bg-sand p-5 last:col-span-2 sm:last:col-span-1">
+              <dt class="text-xs font-semibold uppercase tracking-[0.18em] text-ink/55">{k}</dt>
+              <dd class="display mt-2 text-2xl leading-tight">{v}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </div>
+
+  <!-- Circle iris expand -->
+  <div class="container-x relative mt-24 sm:mt-32">
+    <figure class="relative aspect-[4/5] overflow-hidden rounded-[2rem] sm:aspect-[21/9]" data-iris>
+      <div class="h-[124%] w-full -translate-y-[10%]" data-parallax="0.14">
+        <Picture src={photos.dining.src} alt={photos.dining.alt} widths={[640, 1024, 1600, 2200]} sizes="100vw" formats={imgFormats} class="h-full w-full object-cover" />
+      </div>
+      <div class="absolute inset-0 bg-gradient-to-t from-ink/70 to-transparent" aria-hidden="true"></div>
+      <figcaption class="display absolute bottom-6 left-6 right-6 text-[clamp(2rem,5vw,4.5rem)] leading-none text-foam sm:bottom-10 sm:left-10">
+        Pull up a chair.<br /><em class="text-sand">The catch is in.</em>
+      </figcaption>
+    </figure>
+  </div>
+</section>

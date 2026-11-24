@@ -1,0 +1,116 @@
+---
+import { Picture } from "astro:assets";
+import { photos, imgFormats } from "@/data/photos";
+import { site, whatsappUrl } from "@/data/site";
+---
+
+<section
+  id="home"
+  class="relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-ink text-foam"
+  aria-labelledby="hero-title"
+  data-hero
+>
+  <!-- DEPTH 0 — photograph -->
+  <div class="absolute inset-0 -z-30" aria-hidden="true">
+    <div class="h-full w-full will-change-transform" data-hero-media>
+      <Picture
+        src={photos.hero.src}
+        alt=""
+        widths={[640, 960, 1280, 1920, 2400]}
+        sizes="100vw"
+        formats={imgFormats}
+        loading="eager"
+        fetchpriority="high"
+        class="h-full w-full object-cover"
+      />
+    </div>
+  </div>
+
+  <!-- DEPTH 1 — atmosphere: legibility gradients + ember glow -->
+  <div class="pointer-events-none absolute inset-0 -z-20" aria-hidden="true">
+    <div class="absolute inset-0 bg-gradient-to-b from-ink/70 via-ink/25 to-ink"></div>
+    <div class="absolute inset-0 bg-gradient-to-r from-ink/85 via-ink/40 to-transparent"></div>
+    <div class="absolute -bottom-40 -left-40 size-[42rem] rounded-full bg-ember/25 blur-[120px]"></div>
+  </div>
+
+  <!-- DEPTH 5 — film grain -->
+  <div class="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true"><div class="grain"></div></div>
+
+  <!-- DEPTH 4 — content -->
+  <div class="container-x flex flex-1 flex-col justify-end pb-10 pt-32 sm:pb-14" data-hero-content>
+    <p class="eyebrow mb-7 text-sand" data-reveal="fade">Beach Road · Bentota · Sri Lanka</p>
+
+    <h1 id="hero-title" class="display max-w-[14ch] text-[clamp(3.4rem,10.5vw,10rem)]" data-reveal="lines">
+      <span class="sr-only">Nova Seafood Restaurant, Bentota — </span>
+      <span class="split-line"><span class="line-inner">Fresh seafood.</span></span>
+      <span class="split-line"><span class="line-inner italic text-ember">Warm Sri Lankan</span></span>
+      <span class="split-line"><span class="line-inner italic text-ember">hospitality.</span></span>
+    </h1>
+
+    <div class="mt-10 grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
+      <div data-reveal="fade">
+        <p class="max-w-xl text-lg leading-relaxed text-foam/85 sm:text-xl">
+          A relaxed seafood spot in Bentota, serving the day’s catch and local favourites just moments from the beach.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a href="/menu/" class="btn btn-ember">Explore the Menu <span class="arrow" aria-hidden="true">→</span></a>
+          <a href="#contact" class="btn btn-line-light">Find Us</a>
+          <a href={whatsappUrl()} target="_blank" rel="noopener" class="link-u ml-2 text-sm font-semibold text-foam/90 sm:hidden">WhatsApp us</a>
+        </div>
+      </div>
+
+      <div class="flex items-end justify-between gap-8 border-t border-foam/15 pt-5 text-sm text-foam/70 lg:block lg:border-0 lg:pt-0 lg:text-right" data-reveal="fade" data-delay="0.15">
+        <p>{site.landmark}</p>
+        <p class="hidden items-center gap-3 lg:mt-3 lg:flex lg:justify-end" aria-hidden="true">
+          <span class="scroll-cue relative block h-10 w-px overflow-hidden bg-foam/20"></span>
+          Scroll
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- DEPTH 2 — rotating badge -->
+  <div class="pointer-events-none absolute right-6 top-28 hidden md:block lg:right-12 lg:top-32" aria-hidden="true">
+    <div class="float-loop">
+      <svg viewBox="0 0 200 200" class="badge size-36 text-foam/80 lg:size-44">
+        <defs><path id="badge-circle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" /></defs>
+        <text font-size="15" letter-spacing="5.2" fill="currentColor" font-family="var(--font-sans)" font-weight="600">
+          <textPath href="#badge-circle">FRESH CATCH · SRI LANKAN SPICE · BENTOTA ·</textPath>
+        </text>
+        <circle cx="100" cy="100" r="22" fill="var(--color-ember)"></circle>
+        <path d="M84 104q4-4 8 0t8 0t8 0t8 0" fill="none" stroke="var(--color-ink)" stroke-width="2.4" stroke-linecap="round"></path>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- Marquee strip -->
+<div class="relative overflow-hidden border-y border-foam/10 bg-ink py-5 text-foam" aria-hidden="true">
+  <div class="marquee-track flex w-max gap-10 whitespace-nowrap">
+    {
+      [0, 1].map(() => (
+        <div class="flex gap-10">
+          {["Fresh catch of the day", "Grilled seafood", "Sri Lankan curries", "King & tiger prawns", "Coconut roti", "Beach Road, Bentota"].map((t) => (
+            <span class="display flex items-center gap-10 text-3xl italic sm:text-4xl">
+              {t}
+              <span class="text-ember not-italic">✺</span>
+            </span>
+          ))}
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .badge { animation: spin 28s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .scroll-cue::after {
+    content: "";
+    position: absolute; inset: 0;
+    background: var(--color-ember);
+    animation: cue 2.2s var(--ease-out-expo) infinite;
+    transform-origin: top;
+  }
+  @keyframes cue { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
+</style>

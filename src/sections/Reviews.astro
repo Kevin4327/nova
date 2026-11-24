@@ -1,0 +1,47 @@
+---
+import { site } from "@/data/site";
+
+// No hard-coded ratings, counts or quotes. To add a live Google feed later,
+// see README → "Reviews".
+const sources = [
+  { name: "Google", sub: "Read & leave a review on Google Maps", url: site.googleProfileUrl },
+  { name: "Tripadvisor", sub: "See what travellers have shared", url: site.tripadvisorUrl },
+];
+---
+
+<section class="relative overflow-hidden bg-shell py-28 sm:py-40" aria-labelledby="reviews-title">
+  <span class="display pointer-events-none absolute -top-16 right-4 select-none text-[22rem] leading-none text-sand sm:right-16" aria-hidden="true">”</span>
+
+  <div class="container-x relative">
+    <p class="eyebrow mb-6 text-ember-deep" data-reveal="fade">Guest reviews</p>
+    <h2 id="reviews-title" class="display max-w-[16ch] text-[clamp(2.8rem,6.5vw,6rem)] text-ink" data-reveal="lines">
+      <span class="split-line"><span class="line-inner">Don’t take our word</span></span>
+      <span class="split-line"><span class="line-inner italic text-ember-deep">for it.</span></span>
+    </h2>
+    <p class="mt-8 max-w-xl text-lg text-ink/70" data-reveal="fade">
+      Many of our guests are travellers visiting Bentota. Read what they’ve shared — and if you’ve eaten with us, we’d love to hear from you too.
+    </p>
+
+    <ul class="mt-14 grid gap-4 md:grid-cols-2">
+      {
+        sources.map((s, i) => (
+          <li data-reveal="fade" data-delay={String(i * 0.1)}>
+            <a
+              href={s.url}
+              target="_blank"
+              rel="noopener"
+              class="group flex items-center justify-between gap-6 rounded-[1.75rem] border border-ink/12 bg-white/50 p-7 transition-colors duration-500 hover:border-ink hover:bg-ink hover:text-foam sm:p-9"
+            >
+              <span>
+                <span class="display block text-4xl sm:text-5xl">{s.name}</span>
+                <span class="mt-2 block text-sm opacity-70">{s.sub}</span>
+                <span class="sr-only"> (opens in a new tab)</span>
+              </span>
+              <span class="grid size-14 shrink-0 place-items-center rounded-full bg-ember text-xl text-ink transition-transform duration-500 ease-(--ease-out-expo) group-hover:rotate-[-45deg]" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

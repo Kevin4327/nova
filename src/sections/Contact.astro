@@ -1,0 +1,100 @@
+---
+import { site, whatsappUrl, formatTime } from "@/data/site";
+---
+
+<section id="contact" class="relative overflow-hidden bg-ink py-28 text-foam sm:py-36" aria-labelledby="contact-title">
+  <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <div class="absolute -right-40 -top-40 size-[40rem] rounded-full bg-tide/70 blur-[130px]"></div>
+    <div class="grain"></div>
+  </div>
+
+  <div class="container-x relative">
+    <p class="eyebrow mb-6 text-ember" data-reveal="fade">Contact &amp; location</p>
+    <h2 id="contact-title" class="display text-[clamp(2.8rem,7vw,6.5rem)]" data-reveal="lines">
+      <span class="split-line"><span class="line-inner">Come find us</span></span>
+      <span class="split-line"><span class="line-inner italic text-sand">on Beach Road</span></span>
+    </h2>
+
+    <div class="mt-16 grid gap-14 lg:grid-cols-[1fr_1.15fr] lg:gap-20">
+      <div class="space-y-10" data-reveal="fade">
+        <address class="grid gap-8 not-italic sm:grid-cols-2">
+          <div>
+            <h3 class="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-foam/50">Address</h3>
+            <p class="text-lg leading-snug">
+              {site.name}<br />{site.address.street}, {site.address.locality} {site.address.postalCode}<br />{site.address.country}
+            </p>
+          </div>
+          <div>
+            <h3 class="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-foam/50">Phone</h3>
+            <a href={`tel:${site.phoneE164}`} class="link-u text-lg">{site.phoneDisplay}</a>
+          </div>
+          <div>
+            <h3 class="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-foam/50">WhatsApp</h3>
+            <a href={whatsappUrl()} target="_blank" rel="noopener" class="link-u text-lg">Message us</a>
+          </div>
+          <div>
+            <h3 class="mb-2 text-xs font-semibold uppercase tracking-[0.2em] text-foam/50">Email</h3>
+            <a href={`mailto:${site.email}`} class="link-u break-all text-lg">{site.email}</a>
+          </div>
+        </address>
+
+        <div class="border-t border-foam/12 pt-8">
+          <h3 class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-foam/50">Opening hours</h3>
+          {
+            site.hours.length > 0 ? (
+              <dl class="max-w-sm space-y-1.5">
+                {site.hours.map((r) => (
+                  <div class="flex justify-between gap-6">
+                    <dt>{r.days}</dt>
+                    <dd class="tabular-nums">{r.closed ? "Closed" : `${formatTime(r.open!)} – ${formatTime(r.close!)}`}</dd>
+                  </div>
+                ))}
+                {site.hoursNote && <p class="pt-2 text-sm text-foam/60">{site.hoursNote}</p>}
+              </dl>
+            ) : (
+              <p class="max-w-md text-foam/80">We’re confirming our opening hours. Please call or WhatsApp before you visit and we’ll let you know.</p>
+            )
+          }
+        </div>
+
+        <div class="border-t border-foam/12 pt-8">
+          <h3 class="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-foam/50">Getting here</h3>
+          <p class="max-w-md text-foam/80">
+            We’re on {site.address.street}, opposite {site.landmarkName}. Use the map for directions — and if you’re unsure,
+            call or WhatsApp us and we’ll guide you to the entrance.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-4" data-reveal="clip">
+        <div class="relative aspect-[4/3] overflow-hidden rounded-[1.75rem] bg-deep lg:aspect-auto lg:flex-1">
+          <iframe
+            src={site.mapEmbedUrl}
+            title="Map showing Nova Seafood Restaurant on Beach Road, Bentota"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            class="map absolute inset-0 h-full w-full border-0"></iframe>
+        </div>
+        <a href={site.directionsUrl} target="_blank" rel="noopener" class="btn btn-ember w-full">Get directions <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Final CTA -->
+<section class="relative overflow-hidden bg-ember py-20 text-ink sm:py-28" aria-labelledby="cta-title">
+  <div class="container-x flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">
+    <h2 id="cta-title" class="display max-w-[14ch] text-[clamp(2.6rem,6vw,5.5rem)]" data-reveal="lines">
+      <span class="split-line"><span class="line-inner">Coming for dinner?</span></span>
+      <span class="split-line"><span class="line-inner italic">Say hello first.</span></span>
+    </h2>
+    <div class="flex flex-wrap gap-3" data-reveal="fade">
+      <a href={whatsappUrl()} target="_blank" rel="noopener" class="btn btn-ink">WhatsApp us <span class="arrow" aria-hidden="true">→</span></a>
+      <a href={`tel:${site.phoneE164}`} class="btn btn-line-dark">Call {site.phoneDisplay}</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .map { filter: grayscale(0.35) contrast(1.05); }
+</style>
