@@ -1,0 +1,138 @@
+@import "tailwindcss";
+@import "@fontsource/instrument-serif/latin-400.css";
+@import "@fontsource/instrument-serif/latin-400-italic.css";
+@import "@fontsource-variable/bricolage-grotesque/wght.css";
+
+/* ------------------------------------------------------------
+   Design tokens — "Night tide & ember grill"
+   ------------------------------------------------------------ */
+@theme {
+  --color-ink: #0b1d26;        /* night sea */
+  --color-deep: #10303b;
+  --color-tide: #1c4a57;
+  --color-foam: #f5f0e6;       /* bone / sea foam */
+  --color-sand: #e9dcc4;
+  --color-shell: #fbf8f2;
+  --color-ember: #e2683c;      /* grill flame */
+  --color-ember-deep: #b0441b; /* ember for text on light surfaces (AA) */
+  --color-turmeric: #e9b44c;
+
+  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-sans: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5.5rem;
+    background: var(--color-ink);
+  }
+  body {
+    @apply bg-shell text-ink font-sans antialiased;
+    font-optical-sizing: auto;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection { background: var(--color-ember); color: var(--color-shell); }
+  :focus-visible {
+    outline: 2px solid var(--color-ember);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  img { -webkit-user-drag: none; }
+}
+
+/* Lenis smooth scroll */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-[88rem] px-5 sm:px-8 lg:px-12;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-[0.72rem] font-semibold uppercase tracking-[0.22em];
+  }
+  .eyebrow::before {
+    content: "";
+    @apply block h-px w-8 bg-current opacity-60;
+  }
+
+  .display {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.02em;
+    line-height: 0.95;
+  }
+
+  /* Buttons */
+  .btn {
+    @apply relative inline-flex min-h-12 items-center justify-center gap-2.5 overflow-hidden rounded-full px-6 text-[0.95rem] font-semibold
+      transition-[background-color,color,border-color,transform] duration-300 ease-(--ease-out-quint);
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-ember { @apply bg-ember text-ink hover:bg-turmeric; }
+  .btn-ink { @apply bg-ink text-foam hover:bg-tide; }
+  .btn-foam { @apply bg-foam text-ink hover:bg-sand; }
+  .btn-line-light { @apply border border-foam/40 text-foam hover:border-foam hover:bg-foam hover:text-ink; }
+  .btn-line-dark { @apply border border-ink/25 text-ink hover:border-ink hover:bg-ink hover:text-foam; }
+  .btn .arrow { transition: transform 0.35s var(--ease-out-quint); }
+  .btn:hover .arrow { transform: translateX(4px); }
+
+  /* Animated underline link */
+  .link-u {
+    background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat;
+    transition: background-size 0.4s var(--ease-out-quint);
+  }
+  .link-u:hover { background-size: 0% 1px; background-position: 100% 100%; }
+
+  /* Film grain overlay (foreground FX) */
+  .grain {
+    position: absolute; inset: -50%;
+    pointer-events: none;
+    opacity: 0.09;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode: overlay;
+  }
+}
+
+/* ------------------------------------------------------------
+   Motion states. Elements start visible; JS adds .js-motion to <html>
+   only when motion is allowed, so no-JS and reduced-motion users
+   always see content.
+   ------------------------------------------------------------ */
+.js-motion [data-reveal="lines"] .line-inner { display: inline-block; transform: translateY(110%); }
+.js-motion [data-reveal="fade"] { opacity: 0; transform: translateY(28px); }
+.js-motion [data-reveal="clip"] { clip-path: inset(100% 0 0 0); }
+
+.split-line { display: block; overflow: hidden; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+
+/* Word-by-word scroll lighting */
+.light-words .w { transition: none; }
+.js-motion .light-words .w { opacity: 0.16; }
+
+/* Marquee */
+@keyframes marquee { to { transform: translateX(-50%); } }
+.marquee-track { animation: marquee 38s linear infinite; }
+
+/* Gentle float loop for hero accents */
+@keyframes float-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.float-loop { animation: float-y 9s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media print {
+  [data-no-print] { display: none !important; }
+  body { background: #fff; }
+}
