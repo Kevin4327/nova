@@ -3,8 +3,8 @@ import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import tailwindcss from "@tailwindcss/vite";
 
-// TODO: set to the live domain before deploying (used for canonical URLs, sitemap, OG tags).
-const SITE_URL = "https://www.novaseafood.example";
+// Live domain (used for canonical URLs, sitemap, OG tags).
+const SITE_URL = "https://novabentota.com";
 
 export default defineConfig({
   site: SITE_URL,

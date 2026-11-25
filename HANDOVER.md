@@ -10,7 +10,6 @@ Everything waiting on the restaurant is marked `TODO` in the code.
 | Full menu with confirmed LKR prices | `src/data/menu.ts` | Only unpriced drafts taken from reviews. The live build shows "menu being updated" instead. |
 | Market-price rule, units, tax/service charge | `src/data/menu.ts` → `marketNote`, `priceNote`, `priceLabel`, `unit` | Unknown |
 | Opening hours and holiday exceptions | `src/data/site.ts` → `hours` | Listings conflict. The site asks guests to call or WhatsApp first. |
-| Live domain | `astro.config.mjs`, `public/robots.txt` | `novaseafood.example` placeholder |
 | Verified Google Maps pin / Business Profile | `src/data/site.ts` → `mapEmbedUrl`, `googleProfileUrl`, `directionsUrl` | Uses a name search, not a verified pin |
 | Phone number is on WhatsApp | `src/data/site.ts` | Taken from listings, unverified |
 
