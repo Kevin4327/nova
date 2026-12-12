@@ -16,6 +16,20 @@ import prawnCurry from "@/assets/photos/prawn-curry.jpg";
 import crabPlatter from "@/assets/photos/crab-platter.jpg";
 import lobster from "@/assets/photos/lobster.jpg";
 import roti from "@/assets/photos/roti.jpg";
+import chilliCrab from "@/assets/photos/chilli-crab.jpg";
+import seafoodSoup from "@/assets/photos/seafood-soup.jpg";
+import seafoodSalad from "@/assets/photos/seafood-salad.jpg";
+import tunaSteak from "@/assets/photos/tuna-steak.jpg";
+import seafoodPasta from "@/assets/photos/seafood-pasta.jpg";
+import grilledFish from "@/assets/photos/grilled-fish.jpg";
+import prawnsRice from "@/assets/photos/prawns-rice.jpg";
+import juice from "@/assets/photos/juice.jpg";
+import prawnCocktail from "@/assets/photos/prawn-cocktail.jpg";
+import mixedGrill from "@/assets/photos/mixed-grill.jpg";
+import iceCream from "@/assets/photos/ice-cream.jpg";
+import dessertCups from "@/assets/photos/dessert-cups.jpg";
+import catchPrawns from "@/assets/photos/catch-prawns.jpg";
+import catchCrab from "@/assets/photos/catch-crab.jpg";
 
 export interface Photo {
   src: ImageMetadata;
@@ -36,6 +50,20 @@ export const photos = {
   platter: { src: crabPlatter, alt: "Crab and prawn platter for sharing" },
   lobster: { src: lobster, alt: "Grilled lobster and prawns" },
   roti: { src: roti, alt: "Basket of roti with salad and sauce" },
+  chilliCrab: { src: chilliCrab, alt: "Chilli crab served whole on a platter" },
+  seafoodSoup: { src: seafoodSoup, alt: "Creamy seafood soup with prawns and herbs" },
+  seafoodSalad: { src: seafoodSalad, alt: "Seafood salad with prawns, squid and fresh vegetables" },
+  tunaSteak: { src: tunaSteak, alt: "Grilled tuna steak with rice and sauces" },
+  seafoodPasta: { src: seafoodPasta, alt: "Seafood spaghetti topped with parsley and parmesan" },
+  grilledFish: { src: grilledFish, alt: "Whole grilled fish with rice on the side" },
+  prawnsRice: { src: prawnsRice, alt: "Grilled king prawns with fried rice" },
+  juice: { src: juice, alt: "Fresh fruit juice served in the evening" },
+  prawnCocktail: { src: prawnCocktail, alt: "Prawn cocktail in the garden at night" },
+  mixedGrill: { src: mixedGrill, alt: "Grilled seafood platter at an evening table" },
+  iceCream: { src: iceCream, alt: "Ice cream dessert with chocolate sauce" },
+  dessertCups: { src: dessertCups, alt: "Two dessert cups garnished with mint" },
+  catchPrawns: { src: catchPrawns, alt: "Fresh fish and tiger prawns ready to be cooked" },
+  catchCrab: { src: catchCrab, alt: "Fresh crab, lobster and red snapper on a plate" },
 } satisfies Record<string, Photo>;
 
 /**

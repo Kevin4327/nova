@@ -12,7 +12,26 @@ const items: { photo: Photo; caption: string; cls: string }[] = [
   { photo: photos.curry, caption: "Sri Lankan curry", cls: "col-span-2 row-span-1 lg:col-span-1" },
 ];
 
-const large = await Promise.all(items.map((i) => getImage({ src: i.photo.src, width: 1800, format: "webp" })));
+// Shown after "Show more"
+const more: { photo: Photo; caption: string; cls: string }[] = [
+  { photo: photos.catchPrawns, caption: "Fresh fish & tiger prawns", cls: "col-span-2" },
+  { photo: photos.chilliCrab, caption: "Chilli crab", cls: "col-span-1" },
+  { photo: photos.seafoodSoup, caption: "Seafood soup", cls: "col-span-1" },
+  { photo: photos.seafoodSalad, caption: "Seafood salad", cls: "col-span-1" },
+  { photo: photos.tunaSteak, caption: "Tuna steak", cls: "col-span-1" },
+  { photo: photos.grilledFish, caption: "Grilled whole fish", cls: "col-span-2" },
+  { photo: photos.seafoodPasta, caption: "Seafood pasta", cls: "col-span-1" },
+  { photo: photos.prawnsRice, caption: "King prawns & rice", cls: "col-span-1" },
+  { photo: photos.prawnCocktail, caption: "Prawn cocktail", cls: "col-span-1" },
+  { photo: photos.mixedGrill, caption: "Seafood grill", cls: "col-span-1" },
+  { photo: photos.juice, caption: "Fresh juice", cls: "col-span-1" },
+  { photo: photos.iceCream, caption: "Ice cream", cls: "col-span-1" },
+  { photo: photos.dessertCups, caption: "Desserts", cls: "col-span-1" },
+  { photo: photos.catchCrab, caption: "Crab, lobster & snapper", cls: "col-span-1" },
+];
+
+const all = [...items.map((it) => ({ ...it, extra: false })), ...more.map((it) => ({ ...it, extra: true }))];
+const large = await Promise.all(all.map((i) => getImage({ src: i.photo.src, width: 1800, format: "webp" })));
 ---
 
 <section id="gallery" class="bg-shell py-28 sm:py-36" aria-labelledby="gallery-title">
@@ -28,9 +47,31 @@ const large = await Promise.all(items.map((i) => getImage({ src: i.photo.src, wi
       <p class="max-w-xs text-ink/65" data-reveal="fade">Tap any photo to see it larger.</p>
     </div>
 
-    <ul class="grid auto-rows-[11rem] grid-cols-2 gap-3 sm:auto-rows-[15rem] sm:gap-4 lg:grid-cols-4 lg:auto-rows-[17rem]" data-gallery>
+    <ul class="grid auto-rows-[11rem] grid-cols-2 gap-3 sm:auto-rows-[15rem] sm:gap-4 lg:grid-cols-4 lg:auto-rows-[17rem]" id="gallery-grid" data-gallery>
       {
-        items.map((it, i) => (
+        all.map((it, i) =>
+          it.extra ? (
+            <li class={it.cls} hidden data-gallery-more>
+              <a
+                href={large[i].src}
+                class="group relative block h-full overflow-hidden rounded-[1.5rem] bg-sand"
+                data-caption={it.caption}
+                aria-label={`View larger: ${it.caption}`}
+              >
+                <Picture
+                  src={it.photo.src}
+                  alt={it.photo.alt}
+                  widths={[400, 700]}
+                  sizes="(min-width: 1024px) 25vw, 50vw"
+                  formats={imgFormats}
+                  class="h-full w-full object-cover transition-transform duration-[1.2s] ease-(--ease-out-expo) group-hover:scale-[1.06]"
+                />
+                <span class="absolute inset-x-3 bottom-3 translate-y-2 rounded-full bg-ink/60 px-4 py-2 text-sm font-medium text-foam opacity-0 backdrop-blur transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
+                  {it.caption}
+                </span>
+              </a>
+            </li>
+          ) : (
           <li class={it.cls} data-reveal="clip" data-delay={String((i % 4) * 0.08)}>
             <a
               href={large[i].src}
@@ -51,9 +92,16 @@ const large = await Promise.all(items.map((i) => getImage({ src: i.photo.src, wi
               </span>
             </a>
           </li>
-        ))
+          ),
+        )
       }
     </ul>
+
+    <div class="mt-10 flex justify-center">
+      <button type="button" class="btn btn-line-dark" aria-controls="gallery-grid" aria-expanded="false" data-gallery-toggle>
+        Show more photos ({more.length})
+      </button>
+    </div>
   </div>
 
   <!-- Accessible lightbox -->
@@ -72,9 +120,23 @@ const large = await Promise.all(items.map((i) => getImage({ src: i.photo.src, wi
 
 <script>
   const dialog = document.querySelector<HTMLDialogElement>("[data-lightbox]");
-  const links = [...document.querySelectorAll<HTMLAnchorElement>("[data-gallery] a[href]")];
+  const allLinks = [...document.querySelectorAll<HTMLAnchorElement>("[data-gallery] a[href]")];
+  let links = allLinks;
+  const visibleLinks = () => allLinks.filter((a) => !a.closest("li")?.hidden);
 
-  if (dialog && links.length && typeof dialog.showModal === "function") {
+  const toggle = document.querySelector<HTMLButtonElement>("[data-gallery-toggle]");
+  const extras = [...document.querySelectorAll<HTMLLIElement>("[data-gallery-more]")];
+  const moreLabel = toggle?.textContent?.trim() ?? "";
+  toggle?.addEventListener("click", () => {
+    const open = toggle.getAttribute("aria-expanded") !== "true";
+    extras.forEach((li) => (li.hidden = !open));
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.textContent = open ? "Show fewer photos" : moreLabel;
+    if (open) extras[0]?.querySelector("a")?.focus({ preventScroll: true });
+    else document.getElementById("gallery")?.scrollIntoView({ behavior: "smooth" });
+  });
+
+  if (dialog && allLinks.length && typeof dialog.showModal === "function") {
     const img = dialog.querySelector<HTMLImageElement>("[data-lightbox-img]")!;
     const cap = dialog.querySelector<HTMLElement>("[data-lightbox-caption]")!;
     let current = 0;
@@ -88,11 +150,12 @@ const large = await Promise.all(items.map((i) => getImage({ src: i.photo.src, wi
       cap.textContent = `${a.dataset.caption ?? ""}  ·  ${current + 1} / ${links.length}`;
     };
 
-    links.forEach((a, i) =>
+    allLinks.forEach((a) =>
       a.addEventListener("click", (e) => {
         e.preventDefault();
         opener = a;
-        show(i);
+        links = visibleLinks();
+        show(links.indexOf(a));
         dialog.showModal();
         document.dispatchEvent(new CustomEvent("nova:lock"));
       }),
