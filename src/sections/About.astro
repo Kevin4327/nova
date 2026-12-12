@@ -1,6 +1,6 @@
 ---
 import { Picture } from "astro:assets";
-import { photos, imgFormats } from "@/data/photos";
+import { photos, imgFormats, imgQuality } from "@/data/photos";
 import { site } from "@/data/site";
 
 // TODO: replace the copy below with the owner-approved story
@@ -51,7 +51,7 @@ import { site } from "@/data/site";
   <div class="container-x relative mt-24 sm:mt-32">
     <figure class="relative aspect-[4/5] overflow-hidden rounded-[2rem] sm:aspect-[21/9]" data-iris>
       <div class="h-[124%] w-full -translate-y-[10%]" data-parallax="0.14">
-        <Picture src={photos.dining.src} alt={photos.dining.alt} widths={[640, 1024, 1600, 2200]} sizes="100vw" formats={imgFormats} class="h-full w-full object-cover" />
+        <Picture src={photos.exterior.src} alt={photos.exterior.alt} widths={[640, 1024, 1600]} sizes="100vw" formats={imgFormats} quality={imgQuality} class="h-full w-full object-cover" />
       </div>
       <div class="absolute inset-0 bg-gradient-to-t from-ink/70 to-transparent" aria-hidden="true"></div>
       <figcaption class="display absolute bottom-6 left-6 right-6 text-[clamp(2rem,5vw,4.5rem)] leading-none text-foam sm:bottom-10 sm:left-10">

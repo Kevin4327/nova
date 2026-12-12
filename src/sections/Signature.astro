@@ -1,13 +1,13 @@
 ---
 import { Picture } from "astro:assets";
-import { photos, type Photo, imgFormats } from "@/data/photos";
+import { photos, type Photo, imgFormats, imgQuality } from "@/data/photos";
 
 // TODO: confirm these highlights with the owner.
 const dishes: { name: string; note: string; href: string; photo: Photo }[] = [
   { name: "Fresh catch of the day", note: "Pick from what came in, cooked how you like it", href: "/menu/#fresh-catch", photo: photos.catch },
   { name: "Grilled red snapper", note: "Simply grilled seafood", href: "/menu/#grilled", photo: photos.fish },
   { name: "King & tiger prawns", note: "Off the grill or in a Sri Lankan curry", href: "/menu/#prawns", photo: photos.prawns },
-  { name: "Sri Lankan fish curry", note: "Cooked with coconut and local spice", href: "/menu/#curries", photo: photos.curry },
+  { name: "Sri Lankan curries", note: "Cooked with coconut and local spice", href: "/menu/#curries", photo: photos.curry },
   { name: "Seafood platter", note: "A little of everything, for sharing", href: "/menu/#platters", photo: photos.platter },
 ];
 ---
@@ -46,7 +46,7 @@ const dishes: { name: string; note: string; href: string; photo: Photo }[] = [
                     alt={d.photo.alt}
                     widths={[480, 720, 960]}
                     sizes="(min-width: 1024px) 30rem, (min-width: 640px) 46vw, 78vw"
-                    formats={imgFormats}
+                    formats={imgFormats} quality={imgQuality}
                     class="h-full w-full object-cover transition-transform duration-[1.2s] ease-(--ease-out-expo) group-hover:scale-105"
                   />
                   <div class="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
