@@ -2,14 +2,13 @@
 import { Picture, getImage } from "astro:assets";
 import { photos, type Photo, imgFormats } from "@/data/photos";
 
-// TODO: replace with the restaurant's own photos (dishes, dining area, entrance, team with permission).
 const items: { photo: Photo; caption: string; cls: string }[] = [
   { photo: photos.lobster, caption: "Lobster", cls: "col-span-2 row-span-2 lg:col-span-2 lg:row-span-2" },
-  { photo: photos.dining, caption: "Evenings at Nova", cls: "col-span-1 row-span-1 lg:col-span-1 lg:row-span-2" },
+  { photo: photos.garden, caption: "Evenings at Nova", cls: "col-span-1 row-span-1 lg:col-span-1 lg:row-span-2" },
   { photo: photos.roti, caption: "Roti & sides", cls: "col-span-1 row-span-1" },
-  { photo: photos.prawns, caption: "Prawns off the grill", cls: "col-span-1 row-span-1" },
-  { photo: photos.beach, caption: "Bentota", cls: "col-span-1 row-span-1 lg:col-span-1 lg:row-span-1" },
-  { photo: photos.platter, caption: "Seafood platter", cls: "col-span-2 row-span-1 lg:col-span-2" },
+  { photo: photos.grilledPrawns, caption: "Prawns off the grill", cls: "col-span-1 row-span-1" },
+  { photo: photos.platter, caption: "Crab & prawn platter", cls: "col-span-1 row-span-1 lg:col-span-1 lg:row-span-1" },
+  { photo: photos.catchTable, caption: "Pick from the catch", cls: "col-span-2 row-span-1 lg:col-span-2" },
   { photo: photos.curry, caption: "Sri Lankan curry", cls: "col-span-2 row-span-1 lg:col-span-1" },
 ];
 

@@ -1,41 +1,41 @@
 /**
- * Photo registry.
- *
- * ⚠️ PLACEHOLDERS: every photo below is a free-licence stock image (see
- * src/assets/photos/CREDITS.md) used only so the design can be reviewed.
- * They are NOT Nova's food, staff or premises. Replace each file with the
- * restaurant's own photography (same filename = no code change) and update
- * the alt text, then set `placeholder: false`.
+ * Photo registry — the restaurant's own photography (supplied Dec 2026).
+ * To swap a photo, replace the file in src/assets/photos and update its alt text.
  */
 import type { ImageMetadata } from "astro";
-import hero from "@/assets/photos/hero.jpg";
-import fish from "@/assets/photos/fish.jpg";
-import prawns from "@/assets/photos/prawns.jpg";
-import lobster from "@/assets/photos/lobster.jpg";
-import platter from "@/assets/photos/platter.jpg";
-import curry from "@/assets/photos/curry.jpg";
+import heroSnapper from "@/assets/photos/hero-snapper.jpg";
+import exteriorNight from "@/assets/photos/exterior-night.jpg";
+import signDusk from "@/assets/photos/sign-dusk.jpg";
+import gardenNight from "@/assets/photos/garden-night.jpg";
 import catchPhoto from "@/assets/photos/catch.jpg";
-import beach from "@/assets/photos/beach.jpg";
-import dining from "@/assets/photos/dining.jpg";
+import catchTable from "@/assets/photos/catch-table.jpg";
+import snapper from "@/assets/photos/snapper.jpg";
+import prawnSkewers from "@/assets/photos/prawn-skewers.jpg";
+import grilledPrawns from "@/assets/photos/grilled-prawns.jpg";
+import prawnCurry from "@/assets/photos/prawn-curry.jpg";
+import crabPlatter from "@/assets/photos/crab-platter.jpg";
+import lobster from "@/assets/photos/lobster.jpg";
 import roti from "@/assets/photos/roti.jpg";
 
 export interface Photo {
   src: ImageMetadata;
   alt: string;
-  placeholder: boolean;
 }
 
 export const photos = {
-  hero: { src: hero, alt: "Grilled seafood served on a table in warm evening light", placeholder: true },
-  fish: { src: fish, alt: "Whole grilled fish with lime", placeholder: true },
-  prawns: { src: prawns, alt: "Grilled prawns", placeholder: true },
-  lobster: { src: lobster, alt: "Lobster dish", placeholder: true },
-  platter: { src: platter, alt: "Seafood platter for sharing", placeholder: true },
-  curry: { src: curry, alt: "Sri Lankan fish curry", placeholder: true },
-  catch: { src: catchPhoto, alt: "Fresh fish on ice", placeholder: true },
-  beach: { src: beach, alt: "Palm trees and golden sand on a Sri Lankan beach", placeholder: true },
-  dining: { src: dining, alt: "Relaxed evening dining table", placeholder: true },
-  roti: { src: roti, alt: "Sri Lankan flatbread", placeholder: true },
+  hero: { src: heroSnapper, alt: "Grilled red snapper with rice and sauce, served at Nova" },
+  exterior: { src: exteriorNight, alt: "Nova's lit sign and garden entrance at night" },
+  sign: { src: signDusk, alt: "The Nova sign among the trees at dusk on Beach Road" },
+  garden: { src: gardenNight, alt: "Garden tables under fairy lights at night" },
+  catch: { src: catchPhoto, alt: "Today's catch: lobster, red snapper and other fresh fish on a plate" },
+  catchTable: { src: catchTable, alt: "Lobster and fresh fish brought to the table to choose from" },
+  fish: { src: snapper, alt: "Whole grilled red snapper" },
+  prawns: { src: prawnSkewers, alt: "Grilled prawn skewers on a bed of vegetables" },
+  grilledPrawns: { src: grilledPrawns, alt: "Grilled prawns served in the garden" },
+  curry: { src: prawnCurry, alt: "Sri Lankan prawn curry with rice, salad and papadam" },
+  platter: { src: crabPlatter, alt: "Crab and prawn platter for sharing" },
+  lobster: { src: lobster, alt: "Grilled lobster and prawns" },
+  roti: { src: roti, alt: "Basket of roti with salad and sauce" },
 } satisfies Record<string, Photo>;
 
 /**

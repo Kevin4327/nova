@@ -6,7 +6,6 @@ Everything waiting on the restaurant is marked `TODO` in the code.
 
 | Item | Where | State now |
 |---|---|---|
-| **Replace all 10 photos** with Nova's own | `src/assets/photos/` + `src/data/photos.ts` | Free Unsplash stock used as **design placeholders** (see `CREDITS.md`). They are not Nova's dishes or premises, so they must not stay at launch. The beach photo is Mirissa, not Bentota. |
 | Full menu with confirmed LKR prices | `src/data/menu.ts` | Only unpriced drafts taken from reviews. The live build shows "menu being updated" instead. |
 | Market-price rule, units, tax/service charge | `src/data/menu.ts` → `marketNote`, `priceNote`, `priceLabel`, `unit` | Unknown |
 | Opening hours and holiday exceptions | `src/data/site.ts` → `hours` | Listings conflict. The site asks guests to call or WhatsApp first. |

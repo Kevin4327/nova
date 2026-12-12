@@ -22,8 +22,8 @@ Node **22.23+** (Astro 7 requirement). With nvm: `nvm use` (reads `.nvmrc`).
 ```
 src/data/site.ts      ← contact details, hours, WhatsApp, map & review links
 src/data/menu.ts      ← menu items and prices
-src/data/photos.ts    ← photo registry (alt text + placeholder flags)
-src/assets/photos/    ← photos (auto-converted to AVIF/WebP at build). CREDITS.md lists sources
+src/data/photos.ts    ← photo registry (alt text)
+src/assets/photos/    ← photos (auto-converted to AVIF/WebP at build)
 src/sections/         ← homepage sections: Hero, Intro, Signature, Gallery, About, Reviews, Contact
 src/pages/            ← index (home), menu, 404
 src/components/       ← Header, Footer, WhatsApp button
@@ -62,8 +62,7 @@ The hours also feed the structured data (JSON-LD) automatically.
 ## Replacing photos
 
 Overwrite the file in `src/assets/photos/` with the same name (any size ≥ 2000 px wide is fine,
-because the build resizes and compresses it). Then update its `alt` text in `src/data/photos.ts`
-and set `placeholder: false`.
+because the build resizes and compresses it). Then update its `alt` text in `src/data/photos.ts`.
 
 ## Deploy
 
