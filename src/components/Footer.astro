@@ -7,49 +7,30 @@ const h = (id: string) => (home ? `#${id}` : `/#${id}`);
 const year = new Date().getFullYear();
 ---
 
-<footer class="relative overflow-hidden bg-ink pb-28 pt-20 text-foam/80 sm:pb-12" data-no-print>
-  <div class="container-x grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
-    <div class="max-w-sm">
-      <p class="display text-4xl italic text-foam">Nova</p>
-      <p class="mt-4 leading-relaxed">
-        Fresh seafood and Sri Lankan cooking on {site.address.street}, {site.address.locality}.{" "}
-        {site.landmark}.
-      </p>
+<footer class="bg-ink pb-20 pt-8 text-sm text-foam/70 sm:pb-6" data-no-print>
+  <div class="container-x flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+    <div>
+      <a href={home ? "#home" : "/"} class="display text-2xl italic text-foam">Nova</a>
+      <p class="mt-1 text-foam/60">{site.landmark}, {site.address.street}, {site.address.locality}</p>
     </div>
 
     <nav aria-label="Footer">
-      <p class="eyebrow mb-5 text-ember">Explore</p>
-      <ul class="space-y-2.5">
-        <li><a class="hover:text-foam" href={home ? "#home" : "/"}>Home</a></li>
-        <li><a class="hover:text-foam" href="/menu/">Menu &amp; prices</a></li>
-        <li><a class="hover:text-foam" href={h("gallery")}>Gallery</a></li>
-        <li><a class="hover:text-foam" href={h("about")}>About</a></li>
-        <li><a class="hover:text-foam" href={h("contact")}>Contact</a></li>
+      <ul class="flex flex-wrap gap-x-6 gap-y-2">
+        <li><a class="link-u hover:text-foam" href="/menu/">Menu</a></li>
+        <li><a class="link-u hover:text-foam" href={h("gallery")}>Gallery</a></li>
+        <li><a class="link-u hover:text-foam" href={h("about")}>About</a></li>
+        <li><a class="link-u hover:text-foam" href={h("contact")}>Contact</a></li>
       </ul>
     </nav>
-
-    <div>
-      <p class="eyebrow mb-5 text-ember">Get in touch</p>
-      <ul class="space-y-2.5">
-        <li><a class="hover:text-foam" href={`tel:${site.phoneE164}`}>{site.phoneDisplay}</a></li>
-        <li><a class="hover:text-foam" href={whatsappUrl()} target="_blank" rel="noopener">WhatsApp</a></li>
-        <li><a class="break-all hover:text-foam" href={`mailto:${site.email}`}>{site.email}</a></li>
-        {site.social.map((s) => <li><a class="hover:text-foam" href={s.url} target="_blank" rel="noopener">{s.label}</a></li>)}
-      </ul>
-    </div>
   </div>
 
-  <!-- Bleed typography -->
-  <p
-    class="display pointer-events-none mt-16 select-none whitespace-nowrap text-center italic leading-[0.8] text-foam/[0.06]"
-    style="font-size: clamp(7rem, 30vw, 26rem);"
-    aria-hidden="true"
-  >
-    Nova
-  </p>
-
-  <div class="container-x mt-6 flex flex-col gap-2 border-t border-foam/10 pt-6 text-sm text-foam/50 sm:flex-row sm:justify-between">
-    <p>© {year} {site.name}</p>
-    <p>{site.address.street}, {site.address.locality} {site.address.postalCode}, {site.address.country}</p>
+  <div class="container-x mt-6 flex flex-col gap-3 border-t border-foam/10 pt-5 text-xs sm:flex-row sm:items-center sm:justify-between">
+    <ul class="flex flex-wrap gap-x-5 gap-y-1.5">
+      <li><a class="hover:text-ember" href={`tel:${site.phoneE164}`}>{site.phoneDisplay}</a></li>
+      <li><a class="hover:text-ember" href={whatsappUrl()} target="_blank" rel="noopener">WhatsApp</a></li>
+      <li><a class="break-all hover:text-ember" href={`mailto:${site.email}`}>{site.email}</a></li>
+      {site.social.map((s) => <li><a class="hover:text-ember" href={s.url} target="_blank" rel="noopener">{s.label}</a></li>)}
+    </ul>
+    <p class="text-foam/40">© {year} {site.name}</p>
   </div>
 </footer>
