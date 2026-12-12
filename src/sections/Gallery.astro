@@ -1,6 +1,6 @@
 ---
 import { Picture, getImage } from "astro:assets";
-import { photos, type Photo, imgFormats } from "@/data/photos";
+import { photos, type Photo, imgFormats, imgQuality } from "@/data/photos";
 
 const items: { photo: Photo; caption: string; cls: string }[] = [
   { photo: photos.lobster, caption: "Lobster", cls: "col-span-2 row-span-2 lg:col-span-2 lg:row-span-2" },
@@ -31,7 +31,7 @@ const more: { photo: Photo; caption: string; cls: string }[] = [
 ];
 
 const all = [...items.map((it) => ({ ...it, extra: false })), ...more.map((it) => ({ ...it, extra: true }))];
-const large = await Promise.all(all.map((i) => getImage({ src: i.photo.src, width: 1800, format: "webp" })));
+const large = await Promise.all(all.map((i) => getImage({ src: i.photo.src, width: 1400, format: "webp", quality: imgQuality })));
 ---
 
 <section id="gallery" class="bg-shell py-28 sm:py-36" aria-labelledby="gallery-title">
@@ -63,7 +63,7 @@ const large = await Promise.all(all.map((i) => getImage({ src: i.photo.src, widt
                   alt={it.photo.alt}
                   widths={[400, 700]}
                   sizes="(min-width: 1024px) 25vw, 50vw"
-                  formats={imgFormats}
+                  formats={imgFormats} quality={imgQuality}
                   class="h-full w-full object-cover transition-transform duration-[1.2s] ease-(--ease-out-expo) group-hover:scale-[1.06]"
                 />
                 <span class="absolute inset-x-3 bottom-3 translate-y-2 rounded-full bg-ink/60 px-4 py-2 text-sm font-medium text-foam opacity-0 backdrop-blur transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
@@ -84,7 +84,7 @@ const large = await Promise.all(all.map((i) => getImage({ src: i.photo.src, widt
                 alt={it.photo.alt}
                 widths={[400, 700, 1000]}
                 sizes="(min-width: 1024px) 25vw, 50vw"
-                formats={imgFormats}
+                formats={imgFormats} quality={imgQuality}
                 class="h-full w-full object-cover transition-transform duration-[1.2s] ease-(--ease-out-expo) group-hover:scale-[1.06]"
               />
               <span class="absolute inset-x-3 bottom-3 translate-y-2 rounded-full bg-ink/60 px-4 py-2 text-sm font-medium text-foam opacity-0 backdrop-blur transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">

@@ -66,6 +66,9 @@ export const photos = {
   catchCrab: { src: catchCrab, alt: "Fresh crab, lobster and red snapper on a plate" },
 } satisfies Record<string, Photo>;
 
+/** Output quality for generated images. Lower = smaller files, faster page loads. */
+export const imgQuality = 60;
+
 /**
  * AVIF is the smallest format but slow to encode. The dev server encodes images on demand,
  * so it uses WebP only to stay fast; production builds pre-encode both.
