@@ -11,6 +11,8 @@
           "name": "Fresh Tomato Gazpacho",
           "description": "Fresh tomato, basil & cucumber.",
           "price": 1550,
+          "imagePath": "menu/images-mxoqipch.jpg",
+          "imageAlt": "Fresh Tomato Gazpacho",
           "dietary": [
             "vegetarian"
           ],
