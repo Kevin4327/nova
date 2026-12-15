@@ -41,6 +41,12 @@ export interface SiteData {
 
 export const site = siteData as SiteData;
 
+export function url(path: string): string {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+  const clean = path.startsWith("/") ? path : `/${path}`;
+  return `${base}${clean}` || "/";
+}
+
 export function whatsappUrl(message: string = site.whatsappMessage): string {
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
 }

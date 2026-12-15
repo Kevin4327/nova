@@ -1,5 +1,6 @@
 ---
 import Base from "@/layouts/Base.astro";
+import { url } from "@/data/site";
 ---
 
 <Base page="other" title="Page not found | Nova Seafood Restaurant Bentota" description="This page could not be found.">
@@ -9,8 +10,8 @@ import Base from "@/layouts/Base.astro";
       <h1 class="display text-[clamp(3.5rem,10vw,8rem)]">This one got <em class="text-ember">away.</em></h1>
       <p class="mt-6 max-w-md text-lg text-foam/75">The page you’re looking for isn’t here. Let’s get you back to the good stuff.</p>
       <div class="mt-10 flex flex-wrap gap-3">
-        <a href="/" class="btn btn-ember">Back to homepage</a>
-        <a href="/menu/" class="btn btn-line-light">See the menu</a>
+        <a href={url("/")} class="btn btn-ember">Back to homepage</a>
+        <a href={url("/menu/")} class="btn btn-line-light">See the menu</a>
       </div>
     </div>
   </section>

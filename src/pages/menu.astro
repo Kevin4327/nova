@@ -3,7 +3,7 @@ import { Image, Picture } from "astro:assets";
 import Base from "@/layouts/Base.astro";
 import novaCrab from "@/assets/nova-crab.png";
 import { photos, imgFormats, imgQuality } from "@/data/photos";
-import { site, whatsappUrl } from "@/data/site";
+import { site, whatsappUrl, url } from "@/data/site";
 import { visibleMenu, formatPrice, isLive, showDrafts, hasDrafts, priceNote, marketNote, DIETARY_LABEL } from "@/data/menu";
 
 const categories = visibleMenu();
@@ -26,7 +26,7 @@ const askUrl = whatsappUrl("Hello Nova Seafood Restaurant, I would like to ask a
     <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/60 to-ink/40" aria-hidden="true"></div>
 
     <div class="container-x" data-hero-content>
-      <a href="/" class="link-u mb-10 inline-block text-sm font-semibold text-foam/80" data-reveal="fade">← Back to homepage</a>
+      <a href={url("/")} class="link-u mb-10 inline-block text-sm font-semibold text-foam/80" data-reveal="fade">← Back to homepage</a>
       <h1 id="menu-title" class="display text-[clamp(4rem,13vw,11rem)]" data-reveal="lines">
         <span class="split-line"><span class="line-inner">The <em class="text-ember">Menu</em></span></span>
       </h1>
@@ -180,7 +180,7 @@ const askUrl = whatsappUrl("Hello Nova Seafood Restaurant, I would like to ask a
       </h2>
       <div class="flex flex-wrap gap-3" data-reveal="fade">
         <a href={askUrl} target="_blank" rel="noopener" class="btn btn-ink">Ask on WhatsApp <span class="arrow" aria-hidden="true">→</span></a>
-        <a href="/#contact" class="btn btn-line-dark">Find us</a>
+        <a href={url("/#contact")} class="btn btn-line-dark">Find us</a>
       </div>
     </div>
   </section>

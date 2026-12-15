@@ -1,14 +1,14 @@
 ---
 import { Picture } from "astro:assets";
 import { photos, type Photo, imgFormats, imgQuality } from "@/data/photos";
+import { url } from "@/data/site";
 
-// TODO: confirm these highlights with the owner.
 const dishes: { name: string; note: string; href: string; photo: Photo }[] = [
-  { name: "Fresh catch of the day", note: "Pick from what came in, cooked how you like it", href: "/menu/#fresh-catch", photo: photos.catch },
-  { name: "Grilled red snapper", note: "Simply grilled seafood", href: "/menu/#grilled", photo: photos.fish },
-  { name: "King & tiger prawns", note: "Off the grill or in a Sri Lankan curry", href: "/menu/#prawns", photo: photos.prawns },
-  { name: "Sri Lankan curries", note: "Cooked with coconut and local spice", href: "/menu/#curries", photo: photos.curry },
-  { name: "Seafood platter", note: "A little of everything, for sharing", href: "/menu/#platters", photo: photos.platter },
+  { name: "Fresh catch of the day", note: "Pick from what came in, cooked how you like it", href: url("/menu/#grill-seafood"), photo: photos.catch },
+  { name: "Grilled red snapper", note: "Simply grilled seafood", href: url("/menu/#grill-seafood"), photo: photos.fish },
+  { name: "King & tiger prawns", note: "Off the grill or in a Sri Lankan curry", href: url("/menu/#grill-seafood"), photo: photos.prawns },
+  { name: "Sri Lankan curries", note: "Cooked with coconut and local spice", href: url("/menu/#main-menu"), photo: photos.curry },
+  { name: "Seafood platter", note: "A little of everything, for sharing", href: url("/menu/#grill-seafood"), photo: photos.platter },
 ];
 ---
 
@@ -29,7 +29,7 @@ const dishes: { name: string; note: string; href: string; photo: Photo }[] = [
       </div>
       <div class="max-w-sm" data-reveal="fade">
         <p class="text-foam/70">The dishes people ask about most. What’s on the table each day depends on the catch — just ask us.</p>
-        <a href="/menu/" class="link-u mt-5 inline-block font-semibold text-ember">See the full menu &amp; prices →</a>
+        <a href={url("/menu/")} class="link-u mt-5 inline-block font-semibold text-ember">See the full menu &amp; prices →</a>
       </div>
     </div>
 
@@ -64,7 +64,7 @@ const dishes: { name: string; note: string; href: string; photo: Photo }[] = [
           ))
         }
         <li class="flex w-[70vw] shrink-0 snap-start items-center sm:w-[36vw] lg:w-[24rem]">
-          <a href="/menu/" class="group flex aspect-[4/5] w-full flex-col justify-between rounded-[1.75rem] border border-foam/15 p-8 transition-colors hover:border-ember hover:bg-ember hover:text-ink">
+          <a href={url("/menu/")} class="group flex aspect-[4/5] w-full flex-col justify-between rounded-[1.75rem] border border-foam/15 p-8 transition-colors hover:border-ember hover:bg-ember hover:text-ink">
             <span class="eyebrow">Full menu</span>
             <span class="display text-5xl leading-[0.95]">See everything<br /><em>with prices</em></span>
             <span class="text-3xl transition-transform group-hover:translate-x-2" aria-hidden="true">→</span>

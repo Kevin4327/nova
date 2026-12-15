@@ -4,7 +4,7 @@ import Base from "@/layouts/Base.astro";
 import ReviewsCarousel from "@/components/ReviewsCarousel.astro";
 import { photos, imgFormats, imgQuality } from "@/data/photos";
 import { galleryItems, GALLERY_CATEGORIES } from "@/data/gallery";
-import { whatsappUrl } from "@/data/site";
+import { whatsappUrl, url } from "@/data/site";
 
 const large = await Promise.all(
   galleryItems.map((item) => getImage({ src: item.src, width: 1200, format: "webp", quality: imgQuality })),
@@ -36,7 +36,7 @@ const large = await Promise.all(
     <div class="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/60 to-ink/40" aria-hidden="true"></div>
 
     <div class="container-x" data-hero-content>
-      <a href="/" class="link-u mb-10 inline-block text-sm font-semibold text-foam/80" data-reveal="fade">← Back to homepage</a>
+      <a href={url("/")} class="link-u mb-10 inline-block text-sm font-semibold text-foam/80" data-reveal="fade">← Back to homepage</a>
       <h1 id="gallery-title" class="display text-[clamp(4rem,13vw,11rem)]" data-reveal="lines">
         <span class="split-line"><span class="line-inner">A taste of <em class="text-ember">Nova</em></span></span>
       </h1>
@@ -138,7 +138,7 @@ const large = await Promise.all(
         <a href={whatsappUrl()} target="_blank" rel="noopener" class="btn btn-ink">
           Message on WhatsApp <span class="arrow" aria-hidden="true">→</span>
         </a>
-        <a href="/menu/" class="btn btn-line-dark">See the menu</a>
+        <a href={url("/menu/")} class="btn btn-line-dark">See the menu</a>
       </div>
     </div>
   </section>

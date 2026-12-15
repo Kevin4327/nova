@@ -6,9 +6,9 @@ import Signature from "@/sections/Signature.astro";
 import About from "@/sections/About.astro";
 import Reviews from "@/sections/Reviews.astro";
 import Contact from "@/sections/Contact.astro";
-import { site } from "@/data/site";
+import { site, url as siteUrl } from "@/data/site";
 
-const url = new URL("/", Astro.site).href;
+const url = new URL(siteUrl("/"), Astro.site).href;
 
 // Confirmed details only. Never add aggregateRating / review markup.
 const jsonLd: Record<string, unknown> = {
@@ -18,7 +18,7 @@ const jsonLd: Record<string, unknown> = {
   url,
   telephone: site.phoneE164,
   servesCuisine: ["Seafood", "Sri Lankan"],
-  hasMenu: new URL("/menu/", Astro.site).href,
+  hasMenu: new URL(siteUrl("/menu/"), Astro.site).href,
   address: {
     "@type": "PostalAddress",
     streetAddress: site.address.street,
