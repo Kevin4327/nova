@@ -299,6 +299,8 @@
           "name": "Watalappan with Roasted Cashew",
           "description": "Traditional Sri Lankan jaggery & coconut custard topped with roasted cashews.",
           "price": 1200,
+          "imagePath": "menu/watalappam-mxorgetd.jpg",
+          "imageAlt": "Watalappan with Roasted Cashew",
           "dietary": [
             "vegetarian",
             "contains-nuts"
